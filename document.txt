@@ -1,0 +1,132 @@
+Name : Sudeep reddy K
+Date : 06-11-2025
+project : 01 AddressBook
+
+Description:
+
+The AddressBook project is a menu-driven contact management system written in C. It allows users to create, search, edit, delete, list, and save contacts. Each contact consists of a name, phone number, and email address.
+The system enforces strict validation rules to ensure data integrity:
+- Name → only letters and spaces (duplicates allowed).
+- Phone → exactly 10 digits (must be unique).
+- Email → must end with @gmail.com (must be unique).
+Contacts are stored in memory during program execution and persisted in a CSV file (contact.csv) to retain data across sessions.
+
+⚙️ Functions in contact.c :
+
+Validation Functions :
+
+  ValidateName()
+- Accepts only letters and spaces.
+- Empty strings are invalid.
+- Duplicate names are allowed.
+
+  ValidatePhone()
+- Must be exactly 10 digits.
+- Only numeric characters allowed.
+- Phone numbers must be unique.
+
+  ValidateEmail()
+- Must end with @gmail.com.
+- Local part (before @) can contain lowercase letters, digits, and underscores.
+- Email addresses must be unique.
+
+Core Functions
+
+  initialize()
+
+- Sets contactCount = 0.
+- Loads contacts from file (contact.csv).
+- listContacts()
+- Prints all contacts in tabular format.
+- If none exist, prints "No contacts available".
+
+  createContact()
+
+- Reads name, phone, and email with validation.
+- Rejects duplicates (phone/email).
+- Adds contact to array and increments contactCount.
+
+  searchContact()
+
+- Prompts user to search by name, phone, or email.
+- Validates query.
+- Searches contacts:
+- Name → case-insensitive, allows multiple matches.
+- Phone → exact match.
+- Email → case-insensitive match.
+- Prints matching contact(s).
+
+  editContact()
+
+- Prompts user to search by name, phone, or email.
+- Validates query.
+- If multiple matches → user selects one.
+- Prompts for field to edit (name, phone, email).
+- Validates new value and checks duplicates (phone/email).
+- Updates contact.
+
+  deleteContact()
+  
+- Prompts user to search by name, phone, or email.
+- Validates query.
+- If multiple matches → user selects one.
+- Shows contact details and asks for confirmation (Y/N).
+- Deletes contact by shifting array elements.
+- Updates file immediately.
+
+  saveAndExit()
+
+- Saves contacts to file.
+- Exits program.
+
+
+📂 About main.c
+
+ Provides the menu-driven interface for the AddressBook.
+ Options:
+
+- Create contact
+- Search contact
+- Edit contact
+- Delete contact
+- List all contacts
+- Save contacts
+- Exit
+
+
+- Uses a do…while loop to continuously prompt until user chooses Exit.
+- Calls corresponding functions from contact.c and file.c
+
+📂 About file.c
+
+ Handles CSV persistence.
+
+saveContactsToFile()
+
+- Opens contact.csv in write mode.
+- First line → total number of contacts.
+- Subsequent lines → Name,Phone,Email.
+
+
+- Example:
+
+2//contactCount
+John Doe,9876543210,john_doe@gmail.com
+Jane Smith,9123456789,jane123@gmail.com
+
+
+loadContactsFromFile()
+
+- Opens contact.csv in read mode.
+- Reads contactCount.
+- Reads each contact line into memory.
+- Populates AddressBook structure.
+
+📂 About populate.c
+
+- Provides dummy contacts for testing.
+- Typically used during development to pre-fill the address book with sample data.
+- Example dummy entries:
+- Alice, 9876543210, alice@gmail.com
+- Bob, 9123456789, bob123@gmail.com
+- Helps test search, edit, and delete functions without manual entry.
